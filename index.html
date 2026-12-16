@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Open in Mail</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh;
+         display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; }
+  a#go { display: inline-block; background: #5d258b; color: #fff; text-decoration: none;
+         font-weight: 600; padding: 14px 28px; border-radius: 26px; }
+  p { margin: 0; opacity: .7; max-width: 30ch; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<a id="go" href="#" hidden>Open in Mail</a>
+<p id="note">One moment</p>
+<script>
+  // This page holds no data. A link to it carries the ID of one email after the # sign,
+  // which the browser keeps on the device and never sends to the website.
+  // It can only hand over to Apple's Mail app, never to another address.
+  //   https://<this page>/#m=<Message-ID of the email, URL-encoded, without < and >>
+  (function () {
+    var go = document.getElementById("go"), note = document.getElementById("note"), id = "";
+    try { id = decodeURIComponent((location.hash.match(/[#&]m=([^&]+)/) || [])[1] || ""); } catch (e) {}
+    if (!/^[^\s<>]{3,300}$/.test(id)) { note.textContent = "This link names no email."; return; }
+    var mail = "message://%3C" + encodeURIComponent(id) + "%3E";
+    go.href = mail; go.hidden = false;
+    note.textContent = "If Mail does not open, tap the button. You can close this tab afterwards.";
+    location.href = mail;
+  })();
+</script>
+</body>
+</html>
